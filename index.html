@@ -28,7 +28,12 @@ h1{font:700 clamp(34px,4vw,47px)/1.1 Georgia;margin:0 0 16px;letter-spacing:-.02
 .bio{color:#303946;max-width:96ch;font-size:16.5px}
 .bio+.bio{margin-top:12px}
 .bio strong{color:var(--ink);font-weight:600}
-.topics{margin:20px 0 16px}
+.topics{margin:20px 0 0}
+.intro-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.intro-heading h1{margin:0}
+.contacts{gap:8px}
+.contacts a{white-space:nowrap;transition:background-color .15s,border-color .15s}
+@media(max-width:379px){.intro-heading .contacts{display:grid;grid-template-columns:1fr 1fr;width:100%}.intro-heading .contacts a{justify-content:center}}
 .topics span,.venue{font-size:13px;padding:5px 11px}
 .contacts a{display:flex;align-items:center;gap:8px}
 .contacts svg{width:17px;height:17px}
@@ -112,7 +117,11 @@ h2{font-size:18px;margin-bottom:16px}
       </nav>
     <main class="content">
       <section class="hero reveal" id="about">
-        <h2>👋 About Me</h2><h1>Runchuan Zhu</h1>
+        <h2>👋 About Me</h2>
+        <header class="intro-heading">
+          <h1>Runchuan Zhu</h1>
+          <div class="contacts"><a href="mailto:zhurunchuan0828@gmail.com" aria-label="Email" title="Email">Email</a><a href="https://dblp.org/pid/341/5787.html" target="_blank" rel="noreferrer" aria-label="DBLP" title="DBLP">DBLP</a><a href="https://scholar.google.com/citations?user=Y_9AfuIAAAAJ&amp;hl=zh-CN" target="_blank" rel="noreferrer" aria-label="Google Scholar" title="Google Scholar">Google Scholar</a><a href="https://github.com/Zrc007">GitHub</a></div>
+        </header>
         <p class="bio">
           I am a Ph.D. student in Electrical and Computer Engineering at the
           <a class="school" href="https://www.nus.edu.sg/" target="_blank" rel="noreferrer"><span><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAC8ElEQVQ4jYWSW0xTBxjHfz09x1Kh0ILUjhJtJOCl0jmJOpM5R1SMl2iMD4KXGBM18UHZpoElm0bnErMXM/c0zZa5LNPNWzQi3uIF8RaxCmi9A0Vubbm2lMJpT8/Zk9UmJP6ev/8v/y/fp+MdX/zwxp4WtU6wCDF/MI7JKKDXgadbQI6JWNMUFudrPOoAT0CU0NNJ7U9TxIRgRLZUlOWZ8p1F5ErdtA+lYBkrsP3QBR626NhXrPAsoPL9fD3fVMfxR0QzgJAQoII0Fr+WDWk5DOithIUsonGBeQUKrk8EKuYbcI6H0k9VUDUA3jfQJBTvbealuzH265k5oqKLy0RC4LKaOPpgmD0lBo66VVIFFTRdsmBcjpkTzXqqWiLkmFSGVQk5bkDMstAYltg0U+VKm8JneQL/PoGMTJUgoHsn+OdqQ2/ZQlemPyhz/OZrotEYBklgXXEBkqDR2x/E7Q2jaALLPs+j6laDf33JDFuiQTSq8PTS71wKFfLw70rW2Z9z2FtIKHKApbY2ZEM2l2taGegNMC11LqLOmLxCSqoJy0AzHfeeExMzcVmCRLzpDHa+QbCJDHjrWTtFxJzlINx0h+74dJKuMDQ0FLKVVPJlvJrGnjQ2e1bTpDjY6NtGQe0GXC9346zfAaE25qzYCsaswSRB7eOmBtGYQdi5hU3FNq71FVGee4MuOYX/uiZT12NGF1Gw2uxIxnTu1Dd7kla4eP/VGV/v4MrSLd+iCTDJvJNYvY/Hi2pYldNKd9VeWuxLGdNYTSh3CdfdzWeSGgQ6+04dOVf3ZIwAsWGZGaobR9mvbC52EH97jz77Qox5X6EYxvHH+bqnAV//KQB94pG67sYaRvJ9Rc6JawKX95OS7WDWqnJevfAg97czkjEVS/t5BqdvpeK369vk2v2NjMbkNQf3eZo6tNHwtPZoBaW//Dhq8EPsK38uP3v7hfxh+HSNR7YtP1D+0XCCOd8Vluz669ihk3e7Fnz95zFmVxaONvY/QGRNwLTS1XUAAAAASUVORK5CYII=" alt="">National</span> University of Singapore</a>, advised by
@@ -124,7 +133,6 @@ h2{font-size:18px;margin-bottom:16px}
         </p>
 
         <div class="topics"><span>AI Safety</span><span>Interpretability</span><span>Personal Agents</span><span>Affective Computing</span></div>
-        <div class="contacts"><a href="mailto:zhurunchuan0828@gmail.com" aria-label="Email" title="Email">Email</a><a href="https://dblp.org/pid/341/5787.html" target="_blank" rel="noreferrer" aria-label="DBLP" title="DBLP">DBLP</a><a href="https://scholar.google.com/citations?user=Y_9AfuIAAAAJ&amp;hl=zh-CN" target="_blank" rel="noreferrer" aria-label="Google Scholar" title="Google Scholar">Google Scholar</a><a href="https://github.com/Zrc007">GitHub</a></div>
       </section>
 
       <section class="section reveal" id="experience">
