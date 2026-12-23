@@ -90,6 +90,13 @@ h2{font-size:18px;margin-bottom:16px}
 .more:hover{text-decoration:underline}
 .more[hidden]{display:none}
 @media(max-width:740px){.paper h3{font-size:15px}.authors{font-size:12.5px}.paper{padding:10px 0}}
+
+.roles{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:#344358}
+.roles label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:30px;font-weight:550}
+.roles input{margin:0;accent-color:var(--blue);width:15px;height:15px}
+.roles label:has(:checked){color:var(--blue)}
+.roles output{color:#596675;margin-left:auto}
+#no-papers{font-size:14px;color:#596675;padding:14px 0}
 </style>
 </head>
 <body>
@@ -144,6 +151,12 @@ h2{font-size:18px;margin-bottom:16px}
           </div>
           <span class="legend">* Equal contribution</span>
         </div>
+        <div class="roles" role="group" aria-label="Runchuan Zhu’s authorship">
+          <label><input type="checkbox" id="first" aria-controls="publication-list">First author</label>
+          <label><input type="checkbox" id="joint" aria-controls="publication-list">Co-first author</label>
+          <output id="matches" aria-live="polite"></output>
+        </div>
+        <p hidden id="no-papers">No papers match this selection. Clear the author filters or switch tabs.</p>
         <div class="publication-list" id="publication-list"></div><button type="button" class="more" aria-controls="publication-list" aria-expanded="false"></button>
       </section>
 
@@ -347,12 +360,21 @@ h2{font-size:18px;margin-bottom:16px}
 
     const more = document.querySelector(".more");
     const filters = [...document.querySelectorAll(".filter")];
+    const first = document.getElementById("first");
+    const joint = document.getElementById("joint");
     let selected = "published", expanded = false;
     function showPapers(){
       let count = 0;
-      for(const paper of publicationList.children){
-        paper.hidden = paper.dataset.type !== selected || (++count > 5 && !expanded);
-      }
+      const filtering = first.checked || joint.checked;
+      sortedPublications.forEach((paper,index)=>{
+        const matches = !filtering ||
+          (first.checked && paper.authors.trim().startsWith("Runchuan Zhu")) ||
+          (joint.checked && paper.equal && paper.authors.includes("Runchuan Zhu*"));
+        if (matches && paper.type === selected) count++;
+        publicationList.children[index].hidden = !matches || paper.type !== selected || (count > 5 && !expanded);
+      });
+      document.getElementById("matches").textContent = filtering ? count + (count === 1 ? " result" : " results") : "";
+      document.getElementById("no-papers").hidden = count !== 0;
       more.hidden = count <= 5;
       more.textContent = expanded ? "Show fewer ↑" : `Show all ${count} publications ↓`;
       more.setAttribute("aria-expanded",String(expanded));
@@ -362,6 +384,10 @@ h2{font-size:18px;margin-bottom:16px}
         button.setAttribute("aria-pressed", String(active));
       }
     }
+    for (const checkbox of [first,joint]) checkbox.onchange = () => {
+      expanded = false;
+      showPapers();
+    };
     filters.forEach(button => button.onclick = () => {
       selected = button.dataset.filter;
       expanded = false;
