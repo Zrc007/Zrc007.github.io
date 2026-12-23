@@ -140,7 +140,7 @@ h2{font-size:18px;margin-bottom:16px}
         <div class="publication-toolbar">
           <div class="filters" role="group" aria-label="Filter publications">
             <button class="filter active" type="button" data-filter="published">Published · 15</button>
-            <button class="filter" type="button" data-filter="preprint">Preprints · 4</button>
+            <button class="filter" type="button" data-filter="preprint">Preprints &amp; Manuscripts · 5</button>
           </div>
           <span class="legend">* Equal contribution</span>
         </div>
@@ -156,6 +156,11 @@ h2{font-size:18px;margin-bottom:16px}
 
   <script>
     const publications = [
+      {
+        type: "preprint", venue: "NAACL 2027 · Submitted", submitted: true, corresponding: true,
+        title: "When Silence Becomes Distance: Diagnosing and Repairing Recall Loss in a Full-Duplex Speech Model",
+        authors: "Liwen Chi, Yanyan Su, Hongbin Lai, Yandong Yan, Fengshuo Bai, Changmin Chen, Yue Fang, Xinke Jiang, Runchuan Zhu"
+      },
       {
         type: "published", venue: "COLM 2026", equal: true,
         title: "HPFA: Hypergraph-Based Paired Failure Attribution for LLM Reasoning",
@@ -323,8 +328,8 @@ h2{font-size:18px;margin-bottom:16px}
     const publicationList = document.getElementById("publication-list");
     publicationList.innerHTML = sortedPublications.map((paper) => `
       <article class="paper" data-type="${paper.type}">
-        <h3><span class="venue">${escapeHtml(paper.venue)}</span><a href="${paper.url || scholarUrl(paper.title)}" target="_blank" rel="noreferrer">${escapeHtml(paper.title)}&nbsp;↗</a>${paper.project ? `<a class="project" href="${paper.project}" target="_blank" rel="noreferrer">Project ↗</a>` : ""}</h3>
-        <p class="authors">${highlightName(paper.authors)}</p>
+        <h3><span class="venue">${escapeHtml(paper.venue)}</span>${paper.submitted ? escapeHtml(paper.title) : `<a href="${paper.url || scholarUrl(paper.title)}" target="_blank" rel="noreferrer">${escapeHtml(paper.title)}&nbsp;↗</a>`}${paper.project ? `<a class="project" href="${paper.project}" target="_blank" rel="noreferrer">Project ↗</a>` : ""}</h3>
+        <p class="authors">${highlightName(paper.authors).replace("</strong>", paper.corresponding ? '</strong><span style="color:var(--blue)"> ✉ Corresponding author</span>' : '</strong>')}</p>
       </article>`).join("");
 
     document.getElementById("experience-list").innerHTML = experiences.map(item => `
